@@ -3,18 +3,26 @@
 
 #define MAP_WIDTH 16
 #define MAP_HEIGHT 10
+#define MAX_COLLUMN 80
+
+#define NORME_PLANE 0.66
 
 #define MOVE 1
 
 #include<termios.h>
 #include<stdbool.h>
 
+typedef struct s_vector
+{
+    double x;
+    double y;
+} t_vector;
+
 typedef struct s_player
 {
-    double pos_x;
-    double pos_y;
-    double dir_x;
-    double dir_y;
+    t_vector pos;
+    t_vector dir;
+    t_vector plane;
 } t_player;
 
 

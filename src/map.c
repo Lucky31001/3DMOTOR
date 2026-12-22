@@ -2,6 +2,7 @@
 #include<stdbool.h>
 #include"map.h"
 #include"utils.h"
+#include"player.h"
 #include <math.h>
 
 void build_map(t_game_state *game_state){
@@ -24,8 +25,8 @@ void build_map(t_game_state *game_state){
 }
 
 void print_map(t_game_state *game_state){
-    int player_pos_x = (int)floor(game_state->player->pos_x);
-    int player_pos_y = (int)floor(game_state->player->pos_y);
+    int player_pos_x = (int)floor(game_state->player->pos.x);
+    int player_pos_y = (int)floor(game_state->player->pos.y);
     for(int y = 0; y < MAP_HEIGHT; y++){
         for(int x = 0; x < MAP_WIDTH; x++){
             if (game_state->map[y][x] == 1){
@@ -33,9 +34,9 @@ void print_map(t_game_state *game_state){
             }
             else if (x == player_pos_x && y == player_pos_y )
             {
-                if (fabs(game_state->player->dir_x) > fabs(game_state->player->dir_y))
+                if (fabs(game_state->player->dir.x) > fabs(game_state->player->dir.y))
                 {
-                    if (game_state->player->dir_x < 0 ){
+                    if (game_state->player->dir.x < 0 ){
                         printf("<");
                     }
                     else {
@@ -44,7 +45,7 @@ void print_map(t_game_state *game_state){
                 }
                 else
                 {
-                    if (game_state->player->dir_y < 0){
+                    if (game_state->player->dir.y < 0){
                         printf("^");
                     }
                     else
@@ -61,9 +62,24 @@ void print_map(t_game_state *game_state){
         printf("\n");
     }
 
-    printf("position = (%.2f, %.2f)\n", game_state->player->pos_x, game_state->player->pos_y);
-    printf("direction = (%.2f, %.2f)\n", game_state->player->dir_x, game_state->player->dir_y);
-    printf("longueur de la direction = %.2f\n", sqrt(game_state->player->dir_x * game_state->player->dir_x + game_state->player->dir_y * game_state->player->dir_y));
+    printf("\nposition = (%.2f, %.2f)\n", game_state->player->pos.x, game_state->player->pos.y);
+    printf("=====================================================================================\n");
+    printf("Y négatif --> vers le haut\n");
+    printf("direction = (%.2f, %.2f)\n", game_state->player->dir.x, game_state->player->dir.y);
+    printf("plane = (%.2f, %.2f)\n", game_state->player->plane.x, game_state->player->plane.y);
+    printf("=====================================================================================\n");
+    printf("longueur de la direction = %.2f\n", sqrt(game_state->player->dir.x * game_state->player->dir.x + game_state->player->dir.y * game_state->player->dir.y));
+    printf("longueur de la l'écrans = %.2f\n", sqrt(game_state->player->plane.x * game_state->player->plane.x + game_state->player->plane.y * game_state->player->plane.y));
+    printf("=====================================================================================\n");
+
+    t_vector rayDirStart = get_rayDir(game_state->player->dir, game_state->player->plane, 0);
+    t_vector rayDirMid = get_rayDir(game_state->player->dir, game_state->player->plane, MAX_COLLUMN/2);
+    t_vector rayDirEnd = get_rayDir(game_state->player->dir, game_state->player->plane, MAX_COLLUMN - 1);
+
+    printf("direction du rayon au début de l'écrans = (%.2f, %.2f)\n", rayDirStart.x, rayDirStart.y);
+    printf("direction du rayon au milieux sur l'écrans = (%.2f, %.2f)\n", rayDirMid.x, rayDirMid.y);
+    printf("direction du rayon a la fin de l'écrans = (%.2f, %.2f)\n", rayDirEnd.x, rayDirEnd.y);
+
 }
 
 bool is_wall(t_game_state *game_state, double x, double y){

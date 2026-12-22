@@ -24,7 +24,7 @@ int main(void){
         print_map(&game_state);
 
         char mouvement;
-        printf("Choose a mouvement (%c%c%c%c to move, %c to exit) : ", UP, LEFT, DOWN, RIGHT, EXIT);
+        printf("\nChoose a mouvement (%c%c%c%c to move, %c to exit) : ", UP, LEFT, DOWN, RIGHT, EXIT);
         scanf("%c", &mouvement);
         if (toupper(mouvement) == EXIT){
             running = false;
