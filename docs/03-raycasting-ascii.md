@@ -363,6 +363,73 @@ Dans les deux cas : **pose-toi la question**, et teste un joueur qui regarde pil
 
 </details>
 
+### Défi 3.2.5 — Un affichage technique digne de ce nom
+
+À partir du défi 3.4, tu ne verras plus des coordonnées mais des murs. Quand l'un d'eux sera mal placé,
+c'est cet affichage qui te dira si l'erreur vient du **rayon** ou du **dessin**. Soigne-le maintenant.
+
+Voici la cible, avec les valeurs attendues au lancement :
+
+```
+      0123456789012345  → x+
+    0 ################      ┌─ JOUEUR ──────────────────┐
+    1 #..............#        pos    x  +8.50  y  +5.50
+    2 #..............#        dir    x  +1.00  y  +0.00
+    3 #.......#......#        plane  x  -0.00  y  +0.66
+    4 #..............#      ├─ RAYON CENTRAL ───────────┤
+    5 #.....#.>..#...#        case   (11, 5)
+    6 #..........#...#        side   0 (verticale)
+    7 #..............#        dist   2.50
+    8 #.......#......#      └───────────────────────────┘
+    9 ################
+    ↓
+    y+
+```
+
+1. **Les axes** : gradue les colonnes et les lignes, et indique le sens **positif** de x et de y par une flèche.
+2. **Les signes** : affiche toujours le signe des composantes, `+` compris, pour lire une direction d'un coup d'œil.
+3. **Le panneau** : place les valeurs du joueur et du rayon central à droite de la carte.
+4. **Le rangement** : sors cet affichage de `print_map`, dans une ou plusieurs fonctions dédiées. Il doit pouvoir
+   être activé ou désactivé à un seul endroit, car il cohabitera bientôt avec la vue 3D.
+5. **Test** : déplace-toi et tourne. La case annoncée doit toujours correspondre au mur que tu vois sur la carte,
+   et les colonnes doivent rester alignées, même avec des valeurs négatives.
+
+Question à te poser : avec y+ vers le bas, un angle **positif** fait-il tourner le joueur vers sa gauche ou
+vers sa droite ? Vérifie ta réponse à l'écran.
+
+<details>
+<summary>Indice 1 (la graduation)</summary>
+
+La carte a 16 colonnes, mais chaque case ne fait qu'un caractère de large : il faut n'afficher que le **dernier
+chiffre** du numéro de colonne. Quel opérateur donne le reste d'une division par 10 ?
+
+</details>
+
+<details>
+<summary>Indice 2 (l'alignement et les signes)</summary>
+
+Dans `man 3 printf`, lis « Flag characters », « Field width » et « Precision ». Le nombre **avant** le point
+fixe la largeur minimale, celui **après** le nombre de décimales, et un *flag* force l'affichage du `+`.
+
+</details>
+
+<details>
+<summary>Indice 3 (le panneau à droite)</summary>
+
+Le terminal s'écrit ligne par ligne : tu ne peux pas revenir en haut une fois la carte affichée. Chaque ligne du
+panneau doit donc sortir **juste avant le `\n`** de la ligne de carte correspondante. Une fonction qui reçoit le
+numéro de ligne et affiche le bon morceau de panneau fait très bien l'affaire.
+
+</details>
+
+<details>
+<summary>Indice 4 (deux surprises)</summary>
+
+- `→`, `↓` ou `┌` occupent **plusieurs octets** en UTF-8 : ils tiennent dans une chaîne (`%s`), pas dans un `char`.
+- Un `-0.00` n'est pas un bug : le zéro négatif existe en `double`, et l'opposé de `0.0` est `-0.0`.
+
+</details>
+
 ### Défi 3.3 — Le buffer d'écran
 
 1. Déclare un buffer de caractères pour un écran de `SCREEN_W × SCREEN_H`.
@@ -485,6 +552,7 @@ comportements aléatoires.
 - [ ] Je sais expliquer pourquoi `deltaDistX = |1 / rayDirX|`.
 - [ ] Je sais expliquer l'effet fish-eye et pourquoi la distance perpendiculaire le corrige.
 - [ ] Mon DDA fonctionne dans les 4 quadrants (testé), et quand le joueur regarde pile dans un axe.
+- [ ] Mon affichage technique montre le sens de x+ et y+, et se désactive à un seul endroit.
 - [ ] Un long mur droit apparaît droit à l'écran.
 - [ ] Tourner à gauche fait tourner la vue à gauche.
 - [ ] Les murs sont ombrés selon la distance et selon la face.
