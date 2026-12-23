@@ -3,7 +3,7 @@
 
 #define MAP_WIDTH 16
 #define MAP_HEIGHT 10
-#define MAX_COLLUMN 80
+#define MAX_SCREEN_WIDHT 80
 
 #define NORME_PLANE 0.66
 
@@ -18,13 +18,19 @@ typedef struct s_vector
     double y;
 } t_vector;
 
+typedef struct s_hit {
+    int posX;
+    int posY;
+    int side;      /* 0 : ligne verticale (x) franchie, 1 : ligne horizontale (y) */
+    double dist;
+} t_hit;
+
 typedef struct s_player
 {
     t_vector pos;
     t_vector dir;
     t_vector plane;
 } t_player;
-
 
 typedef struct s_game_state
 {

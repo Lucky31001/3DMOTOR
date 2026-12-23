@@ -64,22 +64,27 @@ void print_map(t_game_state *game_state){
 
     printf("\nposition = (%.2f, %.2f)\n", game_state->player->pos.x, game_state->player->pos.y);
     printf("=====================================================================================\n");
+    
     printf("Y négatif --> vers le haut\n");
     printf("direction = (%.2f, %.2f)\n", game_state->player->dir.x, game_state->player->dir.y);
     printf("plane = (%.2f, %.2f)\n", game_state->player->plane.x, game_state->player->plane.y);
     printf("=====================================================================================\n");
+
     printf("longueur de la direction = %.2f\n", sqrt(game_state->player->dir.x * game_state->player->dir.x + game_state->player->dir.y * game_state->player->dir.y));
     printf("longueur de la l'écrans = %.2f\n", sqrt(game_state->player->plane.x * game_state->player->plane.x + game_state->player->plane.y * game_state->player->plane.y));
     printf("=====================================================================================\n");
 
     t_vector rayDirStart = get_rayDir(game_state->player->dir, game_state->player->plane, 0);
-    t_vector rayDirMid = get_rayDir(game_state->player->dir, game_state->player->plane, MAX_COLLUMN/2);
-    t_vector rayDirEnd = get_rayDir(game_state->player->dir, game_state->player->plane, MAX_COLLUMN - 1);
+    t_vector rayDirMid = get_rayDir(game_state->player->dir, game_state->player->plane, MAX_SCREEN_WIDHT/2);
+    t_vector rayDirEnd = get_rayDir(game_state->player->dir, game_state->player->plane, MAX_SCREEN_WIDHT - 1);
 
     printf("direction du rayon au début de l'écrans = (%.2f, %.2f)\n", rayDirStart.x, rayDirStart.y);
     printf("direction du rayon au milieux sur l'écrans = (%.2f, %.2f)\n", rayDirMid.x, rayDirMid.y);
     printf("direction du rayon a la fin de l'écrans = (%.2f, %.2f)\n", rayDirEnd.x, rayDirEnd.y);
+    printf("=====================================================================================\n");
 
+    t_hit hit = raycast(game_state, rayDirMid);
+    printf("position du prochain mur = (%d, %d) / side = %d / distance = %.2f \n", hit.posX, hit.posY, hit.side, hit.dist);
 }
 
 bool is_wall(t_game_state *game_state, double x, double y){

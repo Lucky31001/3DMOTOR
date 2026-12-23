@@ -158,13 +158,13 @@ fois la plus proche : une ligne verticale (x entier) ou une ligne horizontale (y
 
 ```
        │       │       │       │
-  ─────┼───────┼───────┼───────┼─────  y = 1
-       │       │      ╱│       │
-       │       │    ╱  │       │
-       │       │  ●B   │       │        ● A, C : croisements de lignes VERTICALES   (x entier)
-  ─────┼───────┼╱──────┼───────┼─────   ● B    : croisement de ligne HORIZONTALE   (y entier)
+  ─────┼───────┼●C─────┼───────┼─────  y = 1
+       │       ●B      │       │
        │      ╱│       │       │
-       │   ●A  │       │       │
+       │     ╱ │       │       │        ● B : croisements de lignes VERTICALES   (x entier)
+  ─────┼────●A─┼───────┼───────┼─────   ● A, C    : croisement de ligne HORIZONTALE   (y entier)
+       │   ╱   │       │       │
+       │  ╱    │       │       │
        │ ╱     │       │       │
        ●pos    │       │       │
   ─────┼───────┼───────┼───────┼─────
