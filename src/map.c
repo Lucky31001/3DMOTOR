@@ -25,6 +25,8 @@ void build_map(t_game_state *game_state){
 }
 
 void print_map(t_game_state *game_state){
+    printf("            ¤-> +\n         |\n         v\n         +\n\n");
+
     int player_pos_x = (int)floor(game_state->player->pos.x);
     int player_pos_y = (int)floor(game_state->player->pos.y);
     for(int y = 0; y < MAP_HEIGHT; y++){
@@ -65,7 +67,6 @@ void print_map(t_game_state *game_state){
     printf("\nposition = (%.2f, %.2f)\n", game_state->player->pos.x, game_state->player->pos.y);
     printf("=====================================================================================\n");
     
-    printf("Y négatif --> vers le haut\n");
     printf("direction = (%.2f, %.2f)\n", game_state->player->dir.x, game_state->player->dir.y);
     printf("plane = (%.2f, %.2f)\n", game_state->player->plane.x, game_state->player->plane.y);
     printf("=====================================================================================\n");
